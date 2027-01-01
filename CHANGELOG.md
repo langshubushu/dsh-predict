@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 — 2027-01-01
+
+- Select one follow-up from a normal next step plus optional repair, verify, optimize, or explore candidates; specific repair and verification candidates can outrank the next step.
+- Require improvement candidates to quote the latest answer verbatim and pass local checks. Ungrounded quotes, vague follow-ups, malformed JSON, and duplicates are rejected; providers that return one plain sentence still work through the fallback.
+- Leave the suggestion empty for closing turns and authorization-only pauses.
+
 ## 2.0.4 — 2027-01-01
 
 - Prepare public package metadata, MIT license, repository links, and publishing documentation.

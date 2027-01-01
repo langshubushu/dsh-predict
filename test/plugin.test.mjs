@@ -31,7 +31,7 @@ function buildEvents() {
 
 const manifest = JSON.parse(fs.readFileSync(base + '/package.json', 'utf8'))
 const indexSrc = fs.readFileSync(base + '/index.js', 'utf8')
-assert.equal(manifest.version, '2.0.4')
+assert.equal(manifest.version, '2.1.0')
 assert.ok(manifest.description.includes('Space'))
 assert.equal(manifest.name, '@langshubushu/dsh-predict')
 assert.equal(manifest.license, 'MIT')
@@ -63,6 +63,18 @@ assert.equal(plugin.clean(nextPrompt), nextPrompt)
 const requestPrompt = '帮我上传到 GitHub，然后上架到 DSH Market'
 assert.equal(plugin.clean(requestPrompt), requestPrompt)
 assert.equal(plugin.clean('我授权上传到 GitHub'), '')
+assert.equal(typeof plugin.selectPrediction, 'function')
+const rows = [
+  {user:'先帮我选一个主题', answer:'主题：让 AI 帮你把重复工作自动化。新手自己就能上手做出成果，不用懂代码。'},
+]
+assert.equal(plugin.selectPrediction('{"next":"就用这个主题，帮我列一份提纲。"}', rows), '就用这个主题，帮我列一份提纲。')
+assert.equal(plugin.selectPrediction('{"next":"帮我列提纲","kind":"optimize","quote":"新手自己就能上手做出成果","improve":"既然新手能上手，能只演示两个步骤吗？"}', rows), '帮我列提纲')
+assert.equal(plugin.selectPrediction('{"next":"帮我列提纲","kind":"verify","quote":"新手自己就能上手做出成果","improve":"这个结论有实际演示验证过吗？"}', rows), '这个结论有实际演示验证过吗？')
+assert.equal(plugin.selectPrediction('{"next":"帮我列提纲","kind":"verify","quote":"不存在于答案的引文","improve":"能核实这一点吗？"}', rows), '帮我列提纲')
+assert.equal(plugin.selectPrediction('{"next":""}', rows), '')
+assert.equal(plugin.selectPrediction('plain fallback line.', rows), 'plain fallback line.')
+assert.equal(plugin.selectPrediction('{"next":"帮我列提纲"', rows), '')
+assert.equal(plugin.selectPrediction('{"next":"帮我列提纲"}', [{user:'谢谢，不用了', answer:'好的'}]), '')
 assert.ok(!indexSrc.includes('任务已结束或只待授权时只输出 NONE'))
 assert.ok(indexSrc.includes('上传到 GitHub'))
 

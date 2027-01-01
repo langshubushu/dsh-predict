@@ -1,7 +1,7 @@
 {
   "name": "@langshubushu/dsh-predict",
-  "version": "2.0.4",
-  "description": "Next-prompt predictions for DeepSeek Harness. Press Space to fill the suggested prompt into the draft without sending.",
+  "version": "2.1.0",
+  "description": "DSH Predict for DeepSeek Harness: predicts a source-grounded next prompt and fills it into the draft on Space.",
   "license": "MIT",
   "author": {
     "name": "langshubushu",
