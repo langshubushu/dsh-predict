@@ -1,0 +1,8 @@
+url: https://github.com/langshubushu/dsh-predict
+name: langshubushu/dsh-predict
+category: ui
+description:
+  en: Predicts your next prompt after each DeepSeek Harness reply and fills the draft when you press Space.
+  zh: 在 DeepSeek Harness 每次回复后预测你的下一句提示词，按空格填入草稿。
+icon: https://raw.githubusercontent.com/langshubushu/dsh-predict/main/assets/icon-180.png
+tarball: https://github.com/langshubushu/dsh-predict/releases/download/v2.0.4/langshubushu-dsh-predict-2.0.4.tgz

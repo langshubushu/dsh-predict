@@ -1,0 +1,67 @@
+{
+  "name": "@langshubushu/dsh-predict",
+  "version": "2.0.4",
+  "description": "Next-prompt predictions for DeepSeek Harness. Press Space to fill the suggested prompt into the draft without sending.",
+  "license": "MIT",
+  "author": {
+    "name": "langshubushu",
+    "url": "https://github.com/langshubushu"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/langshubushu/dsh-predict.git"
+  },
+  "homepage": "https://github.com/langshubushu/dsh-predict#readme",
+  "bugs": {
+    "url": "https://github.com/langshubushu/dsh-predict/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "prompt-prediction",
+    "autocomplete",
+    "ui"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "memory.js",
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/**",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/plugin.test.mjs",
+    "prepack": "npm test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}
